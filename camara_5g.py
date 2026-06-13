@@ -10,8 +10,8 @@ class Camara5G(Node):
         
         self.publisher_ = self.create_publisher(CompressedImage, '/out/compressed', 10)
         self.cap = cv2.VideoCapture(0)
-        self.cap.set(cv2.CAP_PROP_FRAME_WIDTH, 360)
-        self.cap.set(cv2.CAP_PROP_FRAME_HEIGHT, 240)
+        self.cap.set(cv2.CAP_PROP_FRAME_WIDTH, 640)
+        self.cap.set(cv2.CAP_PROP_FRAME_HEIGHT, 480)
         self.cap.set(cv2.CAP_PROP_FPS, 30)
         if not self.cap.isOpened():
             self.get_logger().error("¡No se pudo abrir el hardware de la cámara!")
