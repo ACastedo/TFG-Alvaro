@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pasarela Vehicular 5G - Autorización</title>
+    <style>
+        :root {
+            --primary: #007bff;
+            --primary-hover: #0056b3;
+            --bg-gradient: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            --text-main: #333;
+            --text-muted: #555;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: var(--bg-gradient);
+            color: var(--text-main);
+        }
+
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 16px;
+            text-align: center;
+            max-width: 420px;
+            width: 90%;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            font-size: 24px;
+            margin-bottom: 10px;
+            color: #222;
+        }
+
+        p {
+            color: var(--text-muted);
+            font-size: 15px;
+            margin-bottom: 25px;
+            line-height: 1.5;
+        }
+
+        .policy-container {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 10px;
+            margin-bottom: 25px;
+            font-size: 14px;
+            text-align: left;
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid #eee;
+        }
+
+        .policy-container input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+            accent-color: var(--primary);
+            flex-shrink: 0;
+        }
+
+        .policy-container label {
+            cursor: pointer;
+            color: var(--text-muted);
+            user-select: none;
+        }
+
+        .policy-container a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .policy-container a:hover {
+            text-decoration: underline;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            font-size: 16px;
+            font-weight: 600;
+            color: white;
+            background-color: var(--primary);
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        button:hover:not(:disabled) {
+            background-color: var(--primary-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 123, 255, 0.3);
+        }
+
+        button:disabled {
+            background-color: #cccccc;
+            color: #888888;
+            cursor: not-allowed;
+            opacity: 0.7;
+        }
+
+        .modal {
+            display: none; /* Oculto por defecto */
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(3px);
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background-color: white;
+            padding: 30px;
+            border-radius: 12px;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+            animation: fadeIn 0.3s ease-out;
+            text-align: left;
+        }
+
+        .modal-content h2 {
+            margin-bottom: 15px;
+            font-size: 20px;
+            color: #222;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+        }
+
+        .modal-text {
+            max-height: 250px;
+            overflow-y: auto; /* Scroll si el texto es muy largo */
+            margin-bottom: 20px;
+            font-size: 14px;
+            color: var(--text-muted);
+            line-height: 1.6;
+            padding-right: 10px;
+        }
+
+        .modal-text p {
+            margin-bottom: 12px;
+        }
+
+        .modal-text strong {
+            color: #333;
+        }
+
+        .btn-close-modal {
+            background-color: #6c757d;
+        }
+
+        .btn-close-modal:hover {
+            background-color: #5a6268;
+            transform: none;
+            box-shadow: none;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="icon">📡📱🌐</div>
+        <h1>Pasarela Vehicular </h1>
+        <p>Estás solicitando acceso de tránsito hacia la red celular a través del nodo móvil. El enrutamiento de tu tráfico está condicionado a la aceptación de las políticas del sistema.</p>
+
+        <form action="autorizar.php" method="POST">
+            <div class="policy-container">
+                <input type="checkbox" id="accept-policy" name="accept-policy">
+                <label for="accept-policy">Consiento explícitamente las <a href="#" id="open-modal">Políticas de Uso y Seguridad</a></label>
+            </div>
+            <button type="submit" id="connect-btn" disabled>SOLICITAR TRÁNSITO</button>
+        </form>
+    </div>
+
+    <div id="policy-modal" class="modal">
+        <div class="modal-content">
+            <h2>Políticas de Uso y Ciberseguridad</h2>
+            <div class="modal-text">
+                <p><strong>1. Resiliencia de Red y Zero Trust (NIS2 / CRA):</strong> Conforme a la Directiva (UE) 2022/2555 (NIS2) y el Reglamento (UE) 2024/2847 (Cyber Resilience Act), todo dispositivo conectado se considera no confiable por defecto. La red interna opera segmentada para proteger la infraestructura crítica de la pasarela.</p>
+                <p><strong>2. Minimización de Datos (RGPD):</strong> En cumplimiento del Reglamento (UE) 2016/679, su dirección IP y MAC serán tratadas de forma efímera con el único fin de automatizar el enrutamiento (NAT) hacia la interfaz celular. El sistema no almacena registros persistentes ni realiza perfilado de usuarios.</p>
+                <p><strong>3. Aislamiento del Dominio Vehicular (UN R155 / GSR):</strong> Para garantizar la protección contra ciberataques estipulada en el Reglamento UN R155 (adoptado por el Reglamento UE 2019/2144), queda estrictamente prohibido realizar escaneos de vulnerabilidades o intentar acceder a los puertos del middleware de control robótico (ROS 2).</p>
+                <p><strong>4. Prioridad Operativa y Revocación:</strong> La seguridad integral de la plataforma y su teleoperación priman sobre el servicio de tránsito de red. El acceso es temporal y las reglas de autorización serán revocadas de manera automatizada o manual ante cualquier comportamiento anómalo.</p>
+            </div>
+            <button type="button" class="btn-close-modal" id="close-modal">Cerrar y Aceptar Condiciones</button>
+        </div>
+    </div>
+
+    <script>
+        const checkbox = document.getElementById('accept-policy');
+        const connectBtn = document.getElementById('connect-btn');
+
+        checkbox.addEventListener('change', function() {
+            connectBtn.disabled = !this.checked;
+        });
+
+        const modal = document.getElementById('policy-modal');
+        const btnOpen = document.getElementById('open-modal');
+        const btnClose = document.getElementById('close-modal');
+
+        btnOpen.addEventListener('click', function(event) {
+            event.preventDefault(); // Evita que la página salte al hacer clic en el enlace
+            modal.style.display = 'flex';
+        });
+
+        btnClose.addEventListener('click', function() {
+            modal.style.display = 'none';
+            checkbox.checked = true;
+            connectBtn.disabled = false;
+        });
+
+        window.addEventListener('click', function(event) {
+            if (event.target === modal) {
+                modal.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
